@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Parallel Universe Generator – What-If Scenario Simulator</title>
+    <meta name="description" content="An AI-powered simulator that lets you explore alternate futures based on different life decisions. Visualize multiple parallel universe outcomes in real time.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════ INTRO OVERLAY ═══════════════════ -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-particles" id="intro-particles"></div>
+        <div class="intro-content">
+            <div class="intro-glitch-line"></div>
+            <h1 class="intro-title">
+                <span class="intro-title-sub">AI PARALLEL UNIVERSE</span>
+                <span class="intro-title-main">GENERATOR</span>
+            </h1>
+            <p class="intro-tagline">What-If Scenario Simulator</p>
+            <div class="intro-divider"></div>
+            <p class="intro-description">Explore alternate futures. Change your decisions.<br>See how reality branches into infinite possibilities.</p>
+            <button id="enter-btn" class="enter-btn">
+                <span class="enter-btn-text">CHOOSE YOUR REALITY</span>
+                <span class="enter-btn-glow"></span>
+                <svg class="enter-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <div class="intro-scanner"></div>
+        </div>
+        <div class="intro-corner intro-corner-tl"></div>
+        <div class="intro-corner intro-corner-tr"></div>
+        <div class="intro-corner intro-corner-bl"></div>
+        <div class="intro-corner intro-corner-br"></div>
+    </div>
+
+    <!-- ═══════════════════ MAIN APPLICATION ═══════════════════ -->
+    <div id="app" class="app hidden">
+        <div class="bg-grid"></div>
+        <div class="bg-particles" id="bg-particles"></div>
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <svg viewBox="0 0 40 40" class="logo-icon"><circle cx="20" cy="20" r="18" fill="none" stroke="url(#logoGrad)" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="3" fill="url(#logoGrad)"/><defs><linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#bf00ff"/></linearGradient></defs></svg>
+                    <span class="logo-text">PARALLEL UNIVERSE</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <span class="header-status" id="header-status">AWAITING INPUT</span>
+            </div>
+            <div class="header-right">
+                <button id="reset-btn" class="reset-btn" title="Reset & Explore Again">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                    <span>RESET</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENT GRID -->
+        <main class="main-grid">
+            <!-- ═══ LEFT: INPUT PANEL ═══ -->
+            <section class="panel input-panel" id="input-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">⚙</div>
+                    <h2 class="panel-title">SCENARIO CONFIGURATION</h2>
+                    <div class="panel-line"></div>
+                </div>
+
+                <!-- Quick Scenarios -->
+                <div class="input-group">
+                    <label class="input-label">QUICK SCENARIOS</label>
+                    <div class="quick-scenarios" id="quick-scenarios">
+                        <button class="scenario-btn" data-scenario="hustler">🚀 Hustler Mode</button>
+                        <button class="scenario-btn" data-scenario="balanced">⚖️ Balanced Life</button>
+                        <button class="scenario-btn" data-scenario="creative">🎨 Creative Path</button>
+                        <button class="scenario-btn" data-scenario="scholar">📚 Scholar Focus</button>
+                        <button class="scenario-btn" data-scenario="entrepreneur">💼 Entrepreneur</button>
+                        <button class="scenario-btn" data-scenario="explorer">🌍 Explorer</button>
+                    </div>
+                </div>
+
+                <!-- Study Hours -->
+                <div class="input-group">
+                    <label class="input-label">DAILY STUDY / WORK HOURS</label>
+                    <div class="slider-container">
+                        <input type="range" id="study-hours" class="neon-slider" min="0" max="12" value="6" step="1">
+                        <div class="slider-value" id="study-hours-val">6 hrs</div>
+                    </div>
+                    <div class="slider-marks"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
+                </div>
+
+                <!-- Career Path -->
+                <div class="input-group">
+                    <label class="input-label">CAREER PATH</label>
+                    <div class="select-wrapper">
+                        <select id="career-path" class="neon-select">
+                            <option value="tech">🖥 Technology & AI</option>
+                            <option value="medical">🏥 Medical & Healthcare</option>
+                            <option value="arts">🎭 Arts & Creative</option>
+                            <option value="business">📊 Business & Finance</option>
+                            <option value="research">🔬 Research & Science</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Risk Level -->
+                <div class="input-group">
+                    <label class="input-label">RISK APPETITE</label>
+                    <div class="slider-container">
+                        <input type="range" id="risk-level" class="neon-slider slider-risk" min="1" max="10" value="5" step="1">
+                        <div class="slider-value" id="risk-level-val">5 / 10</div>
+                    </div>
+                    <div class="slider-marks"><span>Safe</span><span>Moderate</span><span>Bold</span></div>
+                </div>
+
+                <!-- Learning Speed -->
+                <div class="input-group">
+                    <label class="input-label">LEARNING SPEED</label>
+                    <div class="radio-group" id="learning-speed">
+                        <label class="radio-card"><input type="radio" name="learning" value="slow"><span class="radio-label">🐢 Slow</span></label>
+                        <label class="radio-card"><input type="radio" name="learning" value="medium" checked><span class="radio-label">🚶 Medium</span></label>
+                        <label class="radio-card"><input type="radio" name="learning" value="fast"><span class="radio-label">⚡ Fast</span></label>
+                    </div>
+                </div>
+
+                <!-- Lifestyle -->
+                <div class="input-group">
+                    <label class="input-label">LIFESTYLE BALANCE</label>
+                    <div class="radio-group" id="lifestyle">
+                        <label class="radio-card"><input type="radio" name="lifestyle" value="work"><span class="radio-label">💪 Work-Focused</span></label>
+                        <label class="radio-card"><input type="radio" name="lifestyle" value="balanced" checked><span class="radio-label">⚖️ Balanced</span></label>
+                        <label class="radio-card"><input type="radio" name="lifestyle" value="leisure"><span class="radio-label">🌴 Leisure</span></label>
+                    </div>
+                </div>
+
+                <!-- Goal Focus -->
+                <div class="input-group">
+                    <label class="input-label">PRIMARY GOAL</label>
+                    <div class="select-wrapper">
+                        <select id="goal-focus" class="neon-select">
+                            <option value="wealth">💰 Wealth & Financial Freedom</option>
+                            <option value="impact">🌟 Social Impact & Legacy</option>
+                            <option value="mastery">🧠 Skill Mastery & Expertise</option>
+                            <option value="happiness">😊 Happiness & Wellbeing</option>
+                            <option value="innovation">💡 Innovation & Creation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="generate-btn" class="generate-btn">
+                    <div class="generate-btn-bg"></div>
+                    <span class="generate-btn-icon">🌀</span>
+                    <span class="generate-btn-text">GENERATE PARALLEL UNIVERSES</span>
+                    <div class="generate-btn-ripple"></div>
+                </button>
+            </section>
+
+            <!-- ═══ RIGHT: RESULTS AREA ═══ -->
+            <section class="results-area" id="results-area">
+
+                <!-- PLACEHOLDER (before generation) -->
+                <div class="placeholder-state" id="placeholder-state">
+                    <div class="placeholder-orb"></div>
+                    <h3 class="placeholder-title">Configure your decisions</h3>
+                    <p class="placeholder-text">Adjust the parameters on the left and hit<br><strong>"Generate Parallel Universes"</strong> to explore alternate futures</p>
+                    <div class="placeholder-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- GENERATED RESULTS (after generation) -->
+                <div class="generated-results hidden" id="generated-results">
+
+                    <!-- Universe Cards Row -->
+                    <div class="universe-cards" id="universe-cards">
+                        <!-- Universe Alpha -->
+                        <div class="universe-card card-alpha" id="card-alpha">
+                            <div class="card-shimmer"></div>
+                            <div class="card-header">
+                                <span class="universe-badge badge-alpha">α</span>
+                                <h3 class="universe-name">UNIVERSE ALPHA</h3>
+                                <span class="universe-tag">OPTIMISTIC</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="probability-gauge" id="gauge-alpha">
+                                    <svg viewBox="0 0 120 120" class="gauge-svg">
+                                        <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+                                        <circle cx="60" cy="60" r="52" class="gauge-fill gauge-fill-alpha" id="gauge-fill-alpha"/>
+                                    </svg>
+                                    <div class="gauge-value" id="gauge-value-alpha">0%</div>
+                                    <div class="gauge-label">Success Rate</div>
+                                </div>
+                                <div class="metric-bars" id="metrics-alpha"></div>
+                                <p class="universe-narrative" id="narrative-alpha"></p>
+                            </div>
+                        </div>
+
+                        <!-- Universe Beta -->
+                        <div class="universe-card card-beta" id="card-beta">
+                            <div class="card-shimmer"></div>
+                            <div class="card-header">
+                                <span class="universe-badge badge-beta">β</span>
+                                <h3 class="universe-name">UNIVERSE BETA</h3>
+                                <span class="universe-tag">REALISTIC</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="probability-gauge" id="gauge-beta">
+                                    <svg viewBox="0 0 120 120" class="gauge-svg">
+                                        <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+                                        <circle cx="60" cy="60" r="52" class="gauge-fill gauge-fill-beta" id="gauge-fill-beta"/>
+                                    </svg>
+                                    <div class="gauge-value" id="gauge-value-beta">0%</div>
+                                    <div class="gauge-label">Success Rate</div>
+                                </div>
+                                <div class="metric-bars" id="metrics-beta"></div>
+                                <p class="universe-narrative" id="narrative-beta"></p>
+                            </div>
+                        </div>
+
+                        <!-- Universe Gamma -->
+                        <div class="universe-card card-gamma" id="card-gamma">
+                            <div class="card-shimmer"></div>
+                            <div class="card-header">
+                                <span class="universe-badge badge-gamma">γ</span>
+                                <h3 class="universe-name">UNIVERSE GAMMA</h3>
+                                <span class="universe-tag">CAUTIOUS</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="probability-gauge" id="gauge-gamma">
+                                    <svg viewBox="0 0 120 120" class="gauge-svg">
+                                        <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+                                        <circle cx="60" cy="60" r="52" class="gauge-fill gauge-fill-gamma" id="gauge-fill-gamma"/>
+                                    </svg>
+                                    <div class="gauge-value" id="gauge-value-gamma">0%</div>
+                                    <div class="gauge-label">Success Rate</div>
+                                </div>
+                                <div class="metric-bars" id="metrics-gamma"></div>
+                                <p class="universe-narrative" id="narrative-gamma"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Row -->
+                    <div class="dashboard-row">
+                        <!-- Growth Line Chart -->
+                        <div class="dashboard-card chart-card-wide">
+                            <div class="panel-header">
+                                <div class="panel-icon">📈</div>
+                                <h2 class="panel-title">10-YEAR GROWTH PROJECTION</h2>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="growth-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Radar Comparison -->
+                        <div class="dashboard-card chart-card-square">
+                            <div class="panel-header">
+                                <div class="panel-icon">🎯</div>
+                                <h2 class="panel-title">UNIVERSE COMPARISON</h2>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="radar-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk vs Reward + Decision Tree -->
+                    <div class="dashboard-row">
+                        <!-- Risk vs Reward -->
+                        <div class="dashboard-card chart-card-square">
+                            <div class="panel-header">
+                                <div class="panel-icon">⚡</div>
+                                <h2 class="panel-title">RISK vs REWARD</h2>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="risk-reward-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Decision Tree -->
+                        <div class="dashboard-card chart-card-wide">
+                            <div class="panel-header">
+                                <div class="panel-icon">🌳</div>
+                                <h2 class="panel-title">DECISION PATH TREE</h2>
+                            </div>
+                            <div class="tree-container" id="tree-container">
+                                <canvas id="decision-tree" width="700" height="320"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <span>AI PARALLEL UNIVERSE GENERATOR</span>
+            <span class="footer-divider">|</span>
+            <span>WHAT-IF SCENARIO SIMULATOR</span>
+            <span class="footer-divider">|</span>
+            <span id="footer-year">2026</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
